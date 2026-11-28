@@ -50,7 +50,7 @@ Each notebook has `PROVIDER = "groq"` at the top. Change it to `"gemini"` to use
 | `TROUBLESHOOTING.md` | Common errors and fixes |
 
 ## Models
-- Groq: `llama-3.3-70b-versatile` · Gemini: `gemini-flash-latest` (always the newest Flash model).
+- Groq: `openai/gpt-oss-120b` (Groq retired Llama 3.3 70B in Aug 2026) · Gemini: `gemini-flash-latest` (always the newest Flash model).
 - Model names change. If you get `model not found`, check https://console.groq.com/docs/models or https://ai.google.dev/gemini-api/docs/models and change the name in the notebook (Day 1: `MODELS`, Day 2: the brain cell) or in `farm_agent.py`.
 
 The farm's prices, stock and rules are invented for teaching.

@@ -32,7 +32,7 @@ PROVIDER = os.getenv("PROVIDER") or ("groq" if os.getenv("GROQ_API_KEY") else "g
 
 # ===== THE LLM HELPER: one small function that talks to Groq OR Gemini =====
 # the model we use for each provider (change it here if a name is retired)
-MODELS = {"groq": "llama-3.3-70b-versatile", "gemini": "gemini-flash-latest"}
+MODELS = {"groq": "openai/gpt-oss-120b", "gemini": "gemini-flash-latest"}
 
 # if we chose Groq...
 if PROVIDER == "groq":
@@ -60,31 +60,29 @@ def ask_llm(messages, stop=None):
             messages=messages,
             # no randomness
             temperature=0,
-            # stop writing when the model reaches one of these words
-            stop=stop,
         )
         # take out the text of the reply
-        return reply.choices[0].message.content or ""
+        text = reply.choices[0].message.content or ""
     # ----- Gemini -----
-    # Gemini wants the system message separately...
-    system_text = messages[0]["content"]
-    # ...and calls the assistant "model" instead of "assistant"
-    contents = [{"role": "model" if m["role"] == "assistant" else "user",
-                 # each message's text goes inside "parts"
-                 "parts": [{"text": m["content"]}]}
-                # every message except the first (system) one
-                for m in messages[1:]]
-    # send it, with the same settings as Groq
-    reply = client.models.generate_content(
-        # which model
-        model=MODELS["gemini"],
-        # the conversation
-        contents=contents,
-        # system message + no randomness + stop words
-        config={"system_instruction": system_text, "temperature": 0, "stop_sequences": stop},
-    )
-    # the reply text ("" if Gemini sent nothing)
-    return reply.text or ""
+    else:
+        # Gemini wants the system message separately, and calls the assistant "model"
+        contents = [{"role": "model" if m["role"] == "assistant" else "user",
+                     # each message's text goes inside "parts"
+                     "parts": [{"text": m["content"]}]}
+                    # every message except the first (system) one
+                    for m in messages[1:]]
+        # send it with the same settings (system message + no randomness)
+        reply = client.models.generate_content(model=MODELS["gemini"], contents=contents,
+                                               # the settings
+                                               config={"system_instruction": messages[0]["content"], "temperature": 0})
+        # the reply text ("" if Gemini sent nothing)
+        text = reply.text or ""
+    # STOP WORDS: cut the reply where a stop word starts (e.g. an "Observation:" the LLM invented itself)
+    for word in stop or []:
+        # keep only the part before the stop word
+        text = text.split(word)[0]
+    # give back the clean text
+    return text
 
 
 # ===== THE FARM'S DATA: a tiny pretend database =====
