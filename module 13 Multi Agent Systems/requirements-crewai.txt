@@ -1,0 +1,8 @@
+# Module 13 · Part B (CrewAI)  ·  Designed by Engr Usman Hasan
+# CrewAI needs its OWN environment: it uses an older version of Google's library than the other notebooks.
+#   python -m venv .venv-crewai
+#   .venv-crewai\Scripts\activate        (macOS/Linux: source .venv-crewai/bin/activate)
+#   pip install -r requirements-crewai.txt
+crewai[litellm,google-genai]==1.15.52
+python-dotenv==1.2.4
+ipykernel

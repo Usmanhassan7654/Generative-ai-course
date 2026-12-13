@@ -1,0 +1,6 @@
+# secret keys: never upload
+.env
+# Python / Jupyter clutter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
