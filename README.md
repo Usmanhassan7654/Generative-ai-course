@@ -1,8 +1,8 @@
-# Generative AI Course: from LLM APIs to RAG, fine-tuning, AI agents and multi-agent systems
+# Generative AI Course: from LLM APIs to RAG, fine-tuning, AI agents, multi-agent systems and evaluation
 
 The classroom materials for the Generative AI course I teach at **Bano Qabil** in Karachi.
 Students go from their first LLM API call to tool-calling assistants, retrieval-augmented
-generation (RAG), fine-tuning, AI agents and multi-agent systems. Each module comes with a slide deck and runnable
+generation (RAG), fine-tuning, AI agents, multi-agent systems and how to evaluate them. Each module comes with a slide deck and runnable
 code (a VS Code notebook or script, plus a Google Colab version). Most modules follow one
 running scenario: a parcel-support desk and a fictional dairy business. That way students see
 each new technique fix a limitation of the last one.
@@ -19,6 +19,7 @@ each new technique fix a limitation of the last one.
 | Here for RAG | Modules 05 → 06 → 07 → 08 → 09 |
 | Here for fine-tuning | Module 10 (no GPU or API key needed), then 11 |
 | Here for AI agents | Module 12, then 13 for multi-agent teams (each starts with an opening demo notebook) |
+| Want to prove your bot works | Module 14 (evaluation: test sets, Python checks, an AI judge, human checks) |
 
 ## Modules
 
@@ -38,6 +39,7 @@ each new technique fix a limitation of the last one.
 | 11 | [Fine-tuning in practice](module%2011%20Fine%20Tuning%20in%20Practice/) | QLoRA fine-tune a small model on your dataset, compare it to the base model, estimate cost | Colab (free T4 GPU), VS Code | Optional (Groq or Gemini for comparison) |
 | 12 | [Intro to AI agents](module%2012%20Intro%20to%20AI%20Agents/) | An agent from scratch (ReAct loop + tools), then memory, LangChain `create_agent` and a LangGraph graph with human approval | VS Code, Colab | Groq or Gemini |
 | 13 | [Multi-agent systems](module%2013%20Multi%20Agent%20Systems/) | A team of agents from scratch (sequential, supervisor, reviewer, handoff), then the Farm Order Desk in LangGraph (subagents, router, parallel workers, human approval) and the same team in CrewAI | VS Code, Colab | Groq or Gemini |
+| 14 | [Evaluating LLM applications](module%2014%20Evaluating%20LLM%20Applications/) | The bot takes an exam: a test set with an answer key, Python checks, an AI judge (a different model) and a human check; then grade a RAG bot (search hit rate, faithfulness), an agent (answer, path, steps) and a new model | VS Code, Colab | Groq or Gemini |
 
 ## Setup (VS Code)
 

@@ -1,0 +1,9 @@
+# secret keys: never upload
+.env
+# saved answers and results (made on your computer)
+exam_cache.json
+report_card.csv
+# Python / Jupyter clutter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
